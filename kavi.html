@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kavi 🫂 - A Heartfelt Apology</title>
+  <meta name="description" content="A heartfelt apology for my best friend Kavi 🫂" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@400;600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --pink:       #FFB6D9;
+      --pink-deep:  #FF80B4;
+      --cream:      #FFF9E6;
+      --lavender:   #E6D5F0;
+      --purple:     #C89FDE;
+      --white:      #ffffff;
+      --text-dark:  #4a2253;
+      --text-mid:   #6d3877;
+      --glow-pink:  rgba(255, 182, 217, 0.6);
+      --glass-bg:   rgba(255, 255, 255, 0.28);
+      --glass-border: rgba(255, 255, 255, 0.55);
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: #fce4ec;
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== MULTI-PAGE SYSTEM ===== */
+    .page {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-y: auto;
+      overflow-x: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+      z-index: 1;
+    }
+
+    .page.active {
+      opacity: 1;
+      pointer-events: all;
+      z-index: 2;
+    }
+
+    .page.fade-out {
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ===== DYNAMIC BACKGROUND GRADIENT ===== */
+    .bg-gradient {
+      background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 25%, #e1bee7 50%, #fce4ec 75%, #fff9c4 100%);
+      background-size: 400% 400%;
+      animation: bgShift 12s ease infinite;
+    }
+
+    @keyframes bgShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== CANVAS LAYERS ===== */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* ===== GLASSMORPHISM CARD ===== */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 28px;
+      box-shadow:
+        0 10px 32px rgba(200, 159, 222, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      padding: 26px 20px;
+      width: calc(100% - 32px);
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    /* ===== GLOW BUTTONS ===== */
+    .btn-glow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 36px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      background: linear-gradient(135deg, #FF80B4, #C89FDE);
+      color: white;
+      box-shadow:
+        0 0 22px rgba(255, 128, 180, 0.55),
+        0 0 44px rgba(255, 128, 180, 0.3),
+        0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .btn-glow:hover, .btn-glow:active {
+      transform: scale(1.05);
+      box-shadow:
+        0 0 30px rgba(255, 128, 180, 0.75),
+        0 0 60px rgba(255, 128, 180, 0.45),
+        0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Gentle heartbeat animation */
+    .heartbeat-btn {
+      animation: heartBeat 2.2s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14%      { transform: scale(1.06); }
+      28%      { transform: scale(1); }
+      42%      { transform: scale(1.06); }
+      70%      { transform: scale(1); }
+    }
+
+    /* Single Runaway NO Button */
+    .btn-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 32px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #e0d0e6, #f0e6f5);
+      color: #6d3877;
+      border: 1px solid rgba(200, 159, 222, 0.45);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      transition: transform 0.18s ease, top 0.22s ease, left 0.22s ease;
+      -webkit-user-select: none;
+      user-select: none;
+      z-index: 100;
+    }
+
+    /* Floating Friendship Overlay */
+    .heart-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+      transition: opacity 1.5s ease;
+    }
+
+    .heart-overlay .fheart {
+      position: absolute;
+      bottom: -60px;
+      font-size: 1.4rem;
+      animation: floatHeart linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatHeart {
+      0%   { transform: translateY(0) rotate(-10deg) scale(0.8); opacity: 0; }
+      10%  { opacity: 0.8; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-110vh) rotate(10deg) scale(1.1); opacity: 0; }
+    }
+
+    /* ===== FADE ANIMATIONS ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .font-dance {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    /* ===================================================================
+       PAGE 1: HEART-MELTING LANDING SCREEN
+    =================================================================== */
+    #page1 {
+      padding: 40px 16px 50px;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    #page1 .landing-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      z-index: 5;
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    #page1 .landing-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 4.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-shadow: 0 0 30px rgba(255, 128, 180, 0.9), 0 0 60px rgba(255, 128, 180, 0.5);
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    #page1 .landing-title.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .landing-card {
+      background: rgba(255, 255, 255, 0.38);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      border-radius: 26px;
+      padding: 24px 20px;
+      width: 100%;
+      box-shadow: 0 8px 30px rgba(200, 159, 222, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .intro-line {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text-dark);
+    }
+
+    .intro-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .intro-line.highlight {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #c2185b;
+      margin: 4px 0;
+    }
+
+    .intro-line.soft {
+      font-size: 0.98rem;
+      color: var(--text-mid);
+    }
+
+    /* ===================================================================
+       PAGE 2: OUR PHOTO (PORTRAIT ONLY, SINGLE INSTANCE)
+    =================================================================== */
+    #page2 {
+      padding: 40px 16px 40px;
+      align-items: center;
+      text-align: center;
+    }
+
+    #page2 .page2-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      z-index: 5;
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .photo-heading {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-shadow: 0 0 25px rgba(255, 128, 180, 0.7);
+    }
+
+    /* Portrait Photo Card */
+    .portrait-photo-card {
+      position: relative;
+      width: 280px;
+      max-width: 82vw;
+      border-radius: 24px;
+      padding: 12px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.7), rgba(255, 240, 248, 0.5));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(255, 182, 217, 0.85);
+      box-shadow:
+        0 12px 35px rgba(255, 128, 180, 0.35),
+        0 0 25px rgba(200, 159, 222, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      animation: gentleBob 3.5s ease-in-out infinite;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    .card-heart-badge {
+      position: absolute;
+      font-size: 1.2rem;
+      filter: drop-shadow(0 2px 5px rgba(255, 128, 180, 0.5));
+      animation: badgePulse 2s ease-in-out infinite alternate;
+      z-index: 4;
+    }
+    .badge-tl { top: -10px; left: -10px; }
+    .badge-tr { top: -10px; right: -10px; animation-delay: 0.6s; }
+    .badge-bl { bottom: -10px; left: -10px; animation-delay: 1.2s; }
+    .badge-br { bottom: -10px; right: -10px; animation-delay: 0.3s; }
+
+    @keyframes badgePulse {
+      0%   { transform: scale(0.9) rotate(-5deg); }
+      100% { transform: scale(1.15) rotate(5deg); }
+    }
+
+    .photo-inner-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fff2f7, #f3e5f5, #fffde7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .photo-inner-wrapper img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 16px;
+    }
+
+    .photo-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .photo-caption {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      padding: 0 8px;
+    }
+
+    /* ===================================================================
+       PAGE 3: APOLOGY + EMOTIONAL SONG IMAGE CARD + QUESTION
+    =================================================================== */
+    #page3 {
+      padding: 40px 16px 60px;
+      align-items: center;
+    }
+
+    #page3 .page3-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      z-index: 5;
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .apology-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.4rem;
+      color: var(--text-dark);
+      text-align: center;
+      text-shadow: 0 0 20px rgba(255, 128, 180, 0.6);
+    }
+
+    #apology-text-container {
+      width: 100%;
+    }
+
+    .apology-para {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      font-size: 1rem;
+      color: var(--text-dark);
+      line-height: 1.9;
+      text-align: center;
+      padding: 8px 4px;
+      font-weight: 400;
+    }
+
+    .apology-para.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .apology-para.special {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.38rem;
+      color: #c2185b;
+      font-weight: 600;
+    }
+
+    /* Song Section Card */
+    .song-section-card {
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .song-card-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-shadow: 0 0 16px rgba(255, 128, 180, 0.6);
+    }
+
+    .song-image-frame {
+      position: relative;
+      width: 250px;
+      max-width: 78vw;
+      border-radius: 22px;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(255, 245, 250, 0.6));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.8px solid rgba(255, 182, 217, 0.85);
+      box-shadow:
+        0 10px 30px rgba(200, 159, 222, 0.35),
+        0 0 20px rgba(255, 128, 180, 0.25);
+      animation: gentleBob 4s ease-in-out infinite;
+    }
+
+    .song-image-inner {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .song-image-inner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      object-fit: contain;
+    }
+
+    .song-quote-lines {
+      font-family: 'Caveat', 'Dancing Script', cursive;
+      font-size: 1.45rem;
+      line-height: 1.7;
+      color: #4a2253;
+      text-align: center;
+      padding: 8px 12px;
+      text-shadow: 0 0 12px rgba(255, 182, 217, 0.5);
+      white-space: pre-line;
+      letter-spacing: 0.3px;
+    }
+
+    /* Question Section */
+    .question-card {
+      text-align: center;
+      position: relative;
+      overflow: visible;
+    }
+
+    .question-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .question-emoji {
+      font-size: 3.2rem;
+      display: block;
+      margin-bottom: 10px;
+      animation: bounce 1.6s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    .q-buttons-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      min-height: 70px;
+      position: relative;
+    }
+
+    /* ===================================================================
+       PAGE 4: YES & FORGIVE & FINAL PEACEFUL ENDING
+    =================================================================== */
+    #page4 {
+      padding: 40px 16px 80px;
+      align-items: center;
+    }
+
+    #page4 .page4-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      z-index: 5;
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .final-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: var(--text-dark);
+      text-align: center;
+    }
+
+    .final-card {
+      text-align: center;
+      border: 1.5px solid rgba(255, 128, 180, 0.5);
+      box-shadow:
+        0 0 30px rgba(255, 128, 180, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .final-card .final-message {
+      font-size: 1rem;
+      line-height: 2.1;
+      color: var(--text-dark);
+      white-space: pre-line;
+    }
+
+    .final-card .signature {
+      margin-top: 18px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #c2185b;
+    }
+
+    #thankyou-section {
+      text-align: center;
+      display: none;
+    }
+
+    #thankyou-section .ty-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-shadow: 0 0 20px rgba(255, 128, 180, 0.7);
+    }
+
+    /* ===== PEACEFUL FINAL SECTION (NO PRESSURE) ===== */
+    .peace-card {
+      border: 1.5px solid rgba(255, 182, 217, 0.75);
+      background: rgba(255, 255, 255, 0.38);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 10px 35px rgba(200, 159, 222, 0.28);
+      text-align: center;
+      padding: 28px 20px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .peace-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+      text-shadow: 0 0 16px rgba(255, 128, 180, 0.6);
+    }
+
+    .peace-body {
+      font-size: 1rem;
+      line-height: 2.05;
+      color: var(--text-dark);
+      white-space: pre-line;
+      text-align: center;
+    }
+
+    .peace-subtext {
+      margin-top: 22px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #9c27b0;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 10px 18px;
+      border-radius: 30px;
+      display: inline-block;
+      border: 1px solid rgba(255, 182, 217, 0.6);
+      text-shadow: 0 0 12px rgba(255, 182, 217, 0.5);
+      box-shadow: 0 4px 15px rgba(255, 128, 180, 0.2);
+    }
+
+    .final-miss-you {
+      margin-top: 20px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #c2185b;
+      text-shadow: 0 0 20px rgba(255, 128, 180, 0.85), 0 0 40px rgba(255, 128, 180, 0.45);
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--pink-deep);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 0.8s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 10px; }
+
+    @media (max-width: 380px) {
+      #page1 .landing-title { font-size: 3.5rem; }
+      .photo-heading { font-size: 2.7rem; }
+      .question-text { font-size: 1.6rem; }
+      .portrait-photo-card { width: 240px; }
+      .song-image-frame { width: 220px; }
+      .song-quote-lines { font-size: 1.3rem; }
+      .peace-title { font-size: 2rem; }
+      .final-miss-you { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body class="bg-gradient">
+
+  <!-- Background Canvas for Particles & Stars -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Floating Friendship Overlay -->
+  <div class="heart-overlay" id="heartOverlay"></div>
+
+  <!-- ==================== PAGE 1: HEART-MELTING LANDING ==================== -->
+  <div class="page bg-gradient active" id="page1">
+    <div class="landing-inner">
+      <div class="landing-title" id="p1-title">Kavi... 🫂</div>
+
+      <div class="landing-card" id="p1-card">
+        <p class="intro-line" id="intro-1">Indha website ah paathutu po...</p>
+        <p class="intro-line soft" id="intro-2">Oru sila vaarthaigal direct-ah solla mudiyala... adhanaala dhaan indha chinna website.</p>
+        <p class="intro-line highlight" id="intro-3">Mudhala...</p>
+        <p class="intro-line highlight" id="intro-4">Sorry da. 🥺</p>
+        <p class="intro-line" id="intro-5">Naan panna thappukellam romba sorry.</p>
+        <p class="intro-line soft" id="intro-6">Indha website ah mudichitu pogumbodhu...<br />Enna vida, en manasula irundha words-a konjam purinjipa nu namburen. 🫂</p>
+      </div>
+
+      <button class="btn-glow heartbeat-btn fade-up" id="p1-btn" style="display:none;" onclick="goToPage(2)">
+        Konjam neram enakkaga... 🫂
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: OUR PHOTO ==================== -->
+  <div class="page bg-gradient" id="page2">
+    <div class="page2-inner">
+      <!-- Above the photo: "Kavi 🫂" -->
+      <div class="photo-heading fade-up">Kavi 🫂</div>
+
+      <!-- Single Portrait Photo Card -->
+      <div class="portrait-photo-card fade-up">
+        <span class="card-heart-badge badge-tl">✨</span>
+        <span class="card-heart-badge badge-tr">🌸</span>
+        <span class="card-heart-badge badge-bl">🤝</span>
+        <span class="card-heart-badge badge-br">✨</span>
+
+        <div class="photo-inner-wrapper">
+          <img src="photo.jpg" alt="Ramya and Kavi" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="photo-fallback" style="display:none;">
+            <span style="font-size:3.5rem;">👭✨</span>
+            <span style="font-family:'Dancing Script',cursive;font-size:1.4rem;color:#c2185b;">Ramya & Kavi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Below the photo: "Indha photo dhaan namma rendu perukum irukura ore photo 🫂" -->
+      <p class="photo-caption fade-up">
+        Indha photo dhaan namma rendu perukum irukura ore photo unna epola miss pandreno apola itha paapen🫂
+      </p>
+
+      <button class="btn-glow fade-up" onclick="goToPage(3)" style="margin-top:10px;">
+        Next 🫂
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3: APOLOGY + SONG CARD + QUESTION ==================== -->
+  <div class="page bg-gradient" id="page3">
+    <div class="page3-inner">
+      <div class="apology-title fade-up">Best Friend 🫂</div>
+
+      <!-- Apology paragraphs container -->
+      <div class="glass-card" id="apology-text-container"></div>
+
+      <!-- Song Section Card (Replacing YouTube Video) -->
+      <div class="glass-card song-section-card fade-up" id="song-card" style="display:none;">
+        <div class="song-card-title">Idhu unakku relate agumnu nenaikuren🫂</div>
+
+        <div class="song-image-frame">
+          <span class="card-heart-badge badge-tl">✨</span>
+          <span class="card-heart-badge badge-tr">🤝</span>
+          <span class="card-heart-badge badge-bl">🌸</span>
+          <span class="card-heart-badge badge-br">✨</span>
+          <div class="song-image-inner">
+            <img src="song_quote.jpg" alt="Song Quote" onerror="this.src='song_quote.png'" />
+          </div>
+        </div>
+        <div class="song-card-title">Indha paatu unakkaga 🫂</div>
+        <div class="song-quote-lines">
+ennai vida yaarum illai anbu seithu unnai vella
+sandai pota naatkal ellam enni paarka ketukondal
+kanakum bayandhu nadungum
+        </div>
+      </div>
+
+      <!-- Question Section with EXACTLY ONE YES and ONE NO button -->
+      <div class="glass-card question-card fade-up" id="question-card" style="display:none;">
+        <span class="question-emoji">🥺</span>
+        <div class="question-text">Enna marubadiyum un friend ah ethupiya? 🥺🤝</div>
+        <div class="q-buttons-wrapper" id="q-buttons-container">
+          <button class="btn-glow" id="btn-yes" onclick="handleYes()">YES 🤝</button>
+          <button class="btn-no" id="btn-no">NO 🥺</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 4: YES & FINAL PEACEFUL ENDING ==================== -->
+  <div class="page bg-gradient" id="page4">
+    <div class="page4-inner">
+      <div class="final-title fade-up">Yaayyy! 🎉🫂</div>
+
+      <div class="glass-card" id="yes-message-container"></div>
+
+      <div class="glass-card final-card fade-up" id="final-card" style="display:none;">
+        <div class="final-message" id="final-message-text"></div>
+        <div class="signature" id="final-sig" style="display:none;">- By Ramya 🫂</div>
+      </div>
+
+      <button class="btn-glow fade-up" id="forgive-btn" style="display:none;" onclick="handleForgive()">
+        still you click it! 🥺🫂
+      </button>
+
+      <div id="thankyou-section">
+        <div class="ty-text">Thank You Kavi 🥹🫂</div>
+      </div>
+
+      <!-- Final Peaceful Section (No Pressure, Just From My Heart) -->
+      <div class="glass-card peace-card fade-up" id="peace-card" style="display:none;">
+        <div class="peace-title font-dance">Kavi... 🫂</div>
+        <div class="peace-body" id="peace-message-text"></div>
+        <div class="peace-subtext" id="peace-subtext" style="display:none;">Whenever you're ready... I'll be here. 🫂</div>
+        <div class="final-miss-you heartbeat-btn" id="final-miss-you" style="display:none;">Miss you 🥹🫂</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==================== CONTENT DATA ==================== */
+    const apologyParagraphs = [
+      { text: "Kavi...", special: true },
+      { text: "Mudhala sorry da..." },
+      { text: "En mela dhaan ellaa thappum." },
+      { text: "Nee en career disturb aagidum nu nenachu konjam distance maintain panna try pannina..." },
+      { text: "Aana naan adha purinjikaama unnoda mela kovam kaatiten." },
+      { text: "WhatsApp la block pannadhu romba periya thappu." },
+      { text: "Adhu panniruka koodadhu." },
+      { text: "Adhukum sorry." },
+      { text: "Nee normal ah pesu nu evlo ketten." },
+      { text: "Nee pesala." },
+      { text: "Adhanala kovathula 'inime pesadha' nu solliten." },
+      { text: "Annaiku apdi solliruka koodadhu." },
+      { text: "Adhu en life la biggest regret. 🥺", special: true },
+      { text: "Nee adikkadi solluva..." },
+      { text: "'Nee enna purinjikave maatra...'", special: true },
+      { text: "Aana unmaiya sollanum na..." },
+      { text: "Naan unna purinjika try pannala nu illa..." },
+      { text: "Aana unna lose panniduven nu bayandhu dhaan ellathayum thappa handle panniten." },
+      { text: "Un life la neraya personal problems irundhudhu." },
+      { text: "Andha time la naan support panna vendiya idathula..." },
+      { text: "Sanda dhaan poten." },
+      { text: "Adhukellam romba sorry da... 🥺", special: true },
+      { text: "Inime unnecessary ah sanda poda maaten." },
+      { text: "Unna hurt panna maaten." },
+      { text: "Nee enaku ipovum romba special. 🫂", special: true },
+      { text: "En best friend. 🤝🫂", special: true },
+    ];
+
+    const yesParagraphs = [
+      { text: "Mothala irundhu marubadiyum arambipoma? 🤝", special: true },
+      { text: "Namma munnadi panna thappu ellam indha thadava pannama." },
+      { text: "Ippo irundhu sanda kammi..." },
+      { text: "Purinjikardhu adhigam." },
+      { text: "Unnoda 'Hello' nu vara ore oru message ku wait pannitu iruppen..." },
+      { text: "Always... 🫂", special: true },
+    ];
+
+    const finalMessage = `Ennala unkitta pesama iruka mudiyala...
+
+Sorry for everything.
+
+Sorry for being rude.
+
+Inime sanda poda maaten.
+
+You're my special person. 🫂
+
+You're still my best friend. 🤝
+
+Still waiting for your message...
+
+🥺`;
+
+    const peaceMessage = `Idhu apram nee enkitta pesa vena nu irundhaalum paravala Kavi...
+
+Enakku nee enkooda pesama irukkuradhunaala unna verukka mudiyadhu.
+
+Nee enkooda pesunaalum...
+pesalanalum...
+
+Nee ennoda best friend dhaan.
+
+Ippaiyum seri...
+Eppaiyum seri. 🫂
+
+Namma pesuna naatkalai naan marakka maaten.
+
+Unakku en mela kovam irundhaalum paravala...
+Konjam time venumna adhayum naan respect panren.
+
+Naan edhuvum force panna maaten.
+
+Just one thing...
+
+You're still very special to me. 🫂
+
+Miss you, Kavi! 🥹🫂
+
+— Ramya`;
+
+    /* ==================== PAGE NAVIGATION ==================== */
+    let currentPage = 1;
+
+    function goToPage(num) {
+      const old = document.getElementById('page' + currentPage);
+      const next = document.getElementById('page' + num);
+
+      old.classList.add('fade-out');
+      old.classList.remove('active');
+
+      setTimeout(() => {
+        old.classList.remove('fade-out');
+        next.classList.add('active');
+        next.scrollTop = 0;
+        currentPage = num;
+        onPageEnter(num);
+      }, 800);
+    }
+
+    function onPageEnter(num) {
+      if (num === 1) startIntroAnimation();
+      if (num === 2) animateFadeUps('#page2');
+      if (num === 3) initPage3();
+      if (num === 4) initPage4();
+    }
+
+    function animateFadeUps(pageSelector) {
+      const els = document.querySelectorAll(pageSelector + ' .fade-up');
+      els.forEach((el, i) => {
+        el.classList.remove('visible');
+        setTimeout(() => el.classList.add('visible'), 200 + i * 180);
+      });
+    }
+
+    /* ==================== EMOTIONAL INTRO ANIMATION ==================== */
+    function startIntroAnimation() {
+      const title = document.getElementById('p1-title');
+      const lines = [
+        document.getElementById('intro-1'),
+        document.getElementById('intro-2'),
+        document.getElementById('intro-3'),
+        document.getElementById('intro-4'),
+        document.getElementById('intro-5'),
+        document.getElementById('intro-6'),
+      ];
+      const btn = document.getElementById('p1-btn');
+
+      // 1. "Kavi... 🫂" appears first
+      setTimeout(() => {
+        title.classList.add('visible');
+      }, 400);
+
+      // 2. Apology lines appear one by one
+      lines.forEach((line, index) => {
+        setTimeout(() => {
+          if (line) line.classList.add('visible');
+        }, 1100 + index * 600);
+      });
+
+      // 3. Glowing heartbeat button appears at the end
+      setTimeout(() => {
+        if (btn) {
+          btn.style.display = 'inline-flex';
+          setTimeout(() => btn.classList.add('visible'), 100);
+        }
+      }, 1100 + lines.length * 600 + 400);
+    }
+
+    /* ==================== BACKGROUND PARTICLES CANVAS ==================== */
+    (function initBgCanvas() {
+      const canvas = document.getElementById('bgCanvas');
+      const ctx = canvas.getContext('2d');
+      const particles = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      const SYMBOLS = ['✦', '·', '⋆', '˚'];
+      for (let i = 0; i < 50; i++) {
+        particles.push(createParticle());
+      }
+
+      function createParticle(fromBottom = false) {
+        return {
+          x: Math.random() * window.innerWidth,
+          y: fromBottom ? window.innerHeight + 10 : Math.random() * window.innerHeight,
+          size: Math.random() * 12 + 4,
+          speed: Math.random() * 0.5 + 0.2,
+          opacity: Math.random() * 0.5 + 0.1,
+          drift: (Math.random() - 0.5) * 0.35,
+          symbol: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
+          color: ['#FFB6D9', '#E6D5F0', '#fff9c4', '#C89FDE'][Math.floor(Math.random() * 4)],
+          life: 0,
+          maxLife: Math.random() * 300 + 200,
+        };
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y -= p.speed;
+          p.x += p.drift;
+          p.life++;
+
+          const fade = p.life < 30 ? p.life / 30 : p.life > p.maxLife - 30 ? (p.maxLife - p.life) / 30 : 1;
+
+          ctx.save();
+          ctx.globalAlpha = p.opacity * fade;
+          ctx.fillStyle = p.color;
+          ctx.font = `${p.size}px serif`;
+          ctx.fillText(p.symbol, p.x, p.y);
+          ctx.restore();
+
+          if (p.y < -20 || p.life >= p.maxLife) {
+            particles[i] = createParticle(true);
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    /* ==================== FLOATING FRIENDSHIP PARTICLES ==================== */
+    (function initFloatingFriendship() {
+      const overlay = document.getElementById('heartOverlay');
+      const ICONS = ['🫂', '✨', '🌸', '🥹', '🤍', '🤝', '💫'];
+
+      function spawnIcon() {
+        const el = document.createElement('span');
+        el.className = 'fheart';
+        el.textContent = ICONS[Math.floor(Math.random() * ICONS.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (Math.random() * 16 + 12) + 'px';
+        const dur = Math.random() * 7 + 6;
+        el.style.animationDuration = dur + 's';
+        el.style.animationDelay = (Math.random() * 2) + 's';
+        overlay.appendChild(el);
+        setTimeout(() => el.remove(), (dur + 2) * 1000);
+      }
+
+      setInterval(spawnIcon, 800);
+      for (let i = 0; i < 6; i++) setTimeout(spawnIcon, i * 200);
+    })();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      startIntroAnimation();
+      setupSingleNoButton();
+    });
+
+    /* ==================== PAGE 3: APOLOGY TYPEWRITER ==================== */
+    function initPage3() {
+      animateFadeUps('#page3');
+
+      const container = document.getElementById('apology-text-container');
+      container.innerHTML = '';
+
+      apologyParagraphs.forEach((p) => {
+        const el = document.createElement('p');
+        el.className = 'apology-para' + (p.special ? ' special' : '');
+        el.dataset.text = p.text;
+        container.appendChild(el);
+      });
+
+      let idx = 0;
+      function showNext() {
+        if (idx >= apologyParagraphs.length) {
+          setTimeout(() => {
+            const sc = document.getElementById('song-card');
+            sc.style.display = '';
+            sc.classList.add('visible');
+            setTimeout(() => {
+              const qc = document.getElementById('question-card');
+              qc.style.display = '';
+              qc.classList.add('visible');
+            }, 800);
+          }, 600);
+          return;
+        }
+
+        const el = container.querySelectorAll('.apology-para')[idx];
+        el.classList.add('visible');
+
+        const text = apologyParagraphs[idx].text;
+        el.textContent = '';
+        let ci = 0;
+
+        const cursor = document.createElement('span');
+        cursor.className = 'typewriter-cursor';
+        el.appendChild(cursor);
+
+        const interval = setInterval(() => {
+          el.insertBefore(document.createTextNode(text[ci]), cursor);
+          ci++;
+          if (ci >= text.length) {
+            clearInterval(interval);
+            cursor.remove();
+            idx++;
+            const delay = text.length < 20 ? 550 : 950;
+            setTimeout(showNext, delay);
+          }
+        }, 32);
+      }
+
+      setTimeout(showNext, 500);
+    }
+
+    /* ==================== EXACTLY ONE NO BUTTON LOGIC ==================== */
+    function setupSingleNoButton() {
+      const singleNoBtn = document.getElementById('btn-no');
+      if (!singleNoBtn) return;
+
+      let isFixed = false;
+
+      function moveNoButton(e) {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+
+        if (!isFixed) {
+          singleNoBtn.style.position = 'fixed';
+          isFixed = true;
+        }
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const btnW = singleNoBtn.offsetWidth || 120;
+        const btnH = singleNoBtn.offsetHeight || 50;
+
+        const minX = 15;
+        const maxX = Math.max(minX, vw - btnW - 15);
+        const minY = 60;
+        const maxY = Math.max(minY, vh - btnH - 60);
+
+        const currentRect = singleNoBtn.getBoundingClientRect();
+        let newX, newY, attempts = 0;
+
+        do {
+          newX = Math.floor(Math.random() * (maxX - minX + 1)) + minX;
+          newY = Math.floor(Math.random() * (maxY - minY + 1)) + minY;
+          attempts++;
+        } while (
+          attempts < 12 &&
+          Math.abs(newX - currentRect.left) < 90 &&
+          Math.abs(newY - currentRect.top) < 90
+        );
+
+        singleNoBtn.style.left = newX + 'px';
+        singleNoBtn.style.top = newY + 'px';
+      }
+
+      singleNoBtn.addEventListener('mouseenter', moveNoButton);
+      singleNoBtn.addEventListener('touchstart', moveNoButton, { passive: false });
+      singleNoBtn.addEventListener('pointerdown', moveNoButton, { passive: false });
+      singleNoBtn.addEventListener('click', moveNoButton);
+    }
+
+    /* ==================== YES HANDLER ==================== */
+    function handleYes() {
+      const singleNoBtn = document.getElementById('btn-no');
+      if (singleNoBtn) singleNoBtn.style.display = 'none';
+
+      const questionCard = document.getElementById('question-card');
+      if (questionCard) questionCard.style.display = 'none';
+
+      startConfetti();
+      burstFriendship(35);
+      goToPage(4);
+    }
+
+    /* ==================== PAGE 4: YES TYPEWRITER ==================== */
+    function initPage4() {
+      animateFadeUps('#page4');
+
+      const container = document.getElementById('yes-message-container');
+      container.innerHTML = '';
+
+      yesParagraphs.forEach((p) => {
+        const el = document.createElement('p');
+        el.className = 'apology-para' + (p.special ? ' special' : '');
+        el.dataset.text = p.text;
+        container.appendChild(el);
+      });
+
+      let idx = 0;
+      function showNext() {
+        if (idx >= yesParagraphs.length) {
+          setTimeout(showFinalCard, 800);
+          return;
+        }
+        const el = container.querySelectorAll('.apology-para')[idx];
+        el.classList.add('visible');
+        const text = yesParagraphs[idx].text;
+        el.textContent = '';
+        let ci = 0;
+        const cursor = document.createElement('span');
+        cursor.className = 'typewriter-cursor';
+        el.appendChild(cursor);
+        const interval = setInterval(() => {
+          el.insertBefore(document.createTextNode(text[ci]), cursor);
+          ci++;
+          if (ci >= text.length) {
+            clearInterval(interval);
+            cursor.remove();
+            idx++;
+            setTimeout(showNext, text.length < 20 ? 600 : 1000);
+          }
+        }, 36);
+      }
+
+      setTimeout(showNext, 600);
+    }
+
+    function showFinalCard() {
+      const card = document.getElementById('final-card');
+      card.style.display = '';
+      card.classList.add('visible');
+
+      const el = document.getElementById('final-message-text');
+      el.textContent = '';
+
+      let ci = 0;
+      const cursor = document.createElement('span');
+      cursor.className = 'typewriter-cursor';
+      el.appendChild(cursor);
+
+      const interval = setInterval(() => {
+        if (finalMessage[ci] === '\n') {
+          el.insertBefore(document.createElement('br'), cursor);
+        } else {
+          el.insertBefore(document.createTextNode(finalMessage[ci]), cursor);
+        }
+        ci++;
+        if (ci >= finalMessage.length) {
+          clearInterval(interval);
+          cursor.remove();
+          setTimeout(() => {
+            document.getElementById('final-sig').style.display = '';
+            setTimeout(() => {
+              document.getElementById('forgive-btn').style.display = '';
+              document.getElementById('forgive-btn').classList.add('visible');
+            }, 800);
+          }, 600);
+        }
+      }, 42);
+    }
+
+    /* ==================== FORGIVE BUTTON HANDLER & FINAL PEACE SECTION ==================== */
+    function handleForgive() {
+      document.getElementById('forgive-btn').style.display = 'none';
+      burstFriendship(55);
+      startConfetti();
+
+      const tySection = document.getElementById('thankyou-section');
+      tySection.style.display = 'block';
+
+      // Smoothly initiate the final serene no-pressure message
+      setTimeout(() => {
+        showPeaceSection();
+      }, 2200);
+    }
+
+    function showPeaceSection() {
+      const peaceCard = document.getElementById('peace-card');
+      peaceCard.style.display = '';
+      peaceCard.classList.add('visible');
+
+      const el = document.getElementById('peace-message-text');
+      el.textContent = '';
+
+      let ci = 0;
+      const cursor = document.createElement('span');
+      cursor.className = 'typewriter-cursor';
+      el.appendChild(cursor);
+
+      const interval = setInterval(() => {
+        if (peaceMessage[ci] === '\n') {
+          el.insertBefore(document.createElement('br'), cursor);
+        } else {
+          el.insertBefore(document.createTextNode(peaceMessage[ci]), cursor);
+        }
+        ci++;
+        if (ci >= peaceMessage.length) {
+          clearInterval(interval);
+          cursor.remove();
+
+          // 1. Show glowing "Whenever you're ready... I'll be here. 🫂"
+          setTimeout(() => {
+            const subtext = document.getElementById('peace-subtext');
+            subtext.style.display = 'inline-block';
+
+            // 2. Reduce intensity of background particles for calm
+            const heartOverlay = document.getElementById('heartOverlay');
+            if (heartOverlay) heartOverlay.style.opacity = '0.35';
+
+            // 3. Show "Miss you 🥹🫂" with gentle heartbeat animation
+            setTimeout(() => {
+              const missYou = document.getElementById('final-miss-you');
+              missYou.style.display = 'block';
+            }, 1200);
+          }, 800);
+        }
+      }, 42);
+    }
+
+    /* ==================== CONFETTI EXPLOSION FX ==================== */
+    function startConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.style.display = 'block';
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = [];
+      const COLORS = ['#FFB6D9', '#C89FDE', '#FF80B4', '#FFF9E6', '#E6D5F0', '#FF6B9D', '#fff', '#ffd700'];
+
+      for (let i = 0; i < 180; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 5,
+          h: Math.random() * 6 + 3,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          rot: Math.random() * 360,
+          rv: (Math.random() - 0.5) * 6,
+          vx: (Math.random() - 0.5) * 4,
+          vy: Math.random() * 4 + 2,
+          alpha: 1,
+        });
+      }
+
+      let frame = 0;
+
+      function drawConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of pieces) {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.rv;
+          if (frame > 120) p.alpha -= 0.008;
+          if (p.alpha <= 0) continue;
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x + p.w / 2, p.y + p.h / 2);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        frame++;
+        if (alive) {
+          requestAnimationFrame(drawConfetti);
+        } else {
+          canvas.style.display = 'none';
+        }
+      }
+      requestAnimationFrame(drawConfetti);
+    }
+
+    /* ==================== BURST FRIENDSHIP FX ==================== */
+    function burstFriendship(count) {
+      const overlay = document.getElementById('heartOverlay');
+      const ICONS = ['🫂', '✨', '🌸', '🥹', '🤍', '🤝', '💫'];
+
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const el = document.createElement('span');
+          el.className = 'fheart';
+          el.textContent = ICONS[Math.floor(Math.random() * ICONS.length)];
+          el.style.left = (10 + Math.random() * 80) + 'vw';
+          el.style.fontSize = (Math.random() * 24 + 12) + 'px';
+          el.style.animationDuration = (Math.random() * 4 + 4) + 's';
+          el.style.animationDelay = '0s';
+          overlay.appendChild(el);
+          setTimeout(() => el.remove(), 9000);
+        }, i * 60);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      const cc = document.getElementById('confettiCanvas');
+      if (cc && cc.style.display !== 'none') {
+        cc.width = window.innerWidth;
+        cc.height = window.innerHeight;
+      }
+    });
+  </script>
+</body>
+</html>
